@@ -97,7 +97,6 @@ function Waitlist() {
     <section className="waitlist-section" id="waitlist">
       <div className="waitlist-panel">
         <div className="waitlist-copy">
-          <p className="eyebrow">{content.waitlist.eyebrow}</p>
           <h2>{content.waitlist.title}</h2>
           <p className="waitlist-description">{content.waitlist.description}</p>
         </div>

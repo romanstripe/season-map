@@ -2,10 +2,115 @@ import content from './content.js'
 import Waitlist from './components/Waitlist.jsx'
 import './App.css'
 
-function SectionHeading({ eyebrow, title, description, centered = false }) {
+function Icon({ children, className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  )
+}
+
+function ArrowIcon({ direction = 'diagonal' }) {
+  return (
+    <Icon className={`arrow-icon arrow-icon-${direction}`}>
+      {direction === 'up'
+        ? <path d="M12 19V5m0 0L6 11m6-6 6 6" />
+        : <path d="M7 17 17 7M7 7h10v10" />}
+    </Icon>
+  )
+}
+
+function FlowerIcon({ className = '' }) {
+  return (
+    <Icon className={className}>
+      <path d="M12 2.5 14.7 9.3 21.5 12l-6.8 2.7L12 21.5l-2.7-6.8L2.5 12l6.8-2.7L12 2.5Z" />
+      <circle cx="12" cy="12" r="2" />
+    </Icon>
+  )
+}
+
+function CurationIcon({ name }) {
+  if (name === 'festival') {
+    return (
+      <Icon className="card-icon-svg">
+        <path d="M12 2v3m-4 1h8l1 11H7L8 6Zm-1 4h10m-9 4h8m-5 5v4m-3 0h6" />
+      </Icon>
+    )
+  }
+
+  if (name === 'food') {
+    return (
+      <Icon className="card-icon-svg">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 5V3m0 10 5.7-5.7M12 13 6.3 7.3M12 13v8m0-16c1-2 3-3 5-2" />
+      </Icon>
+    )
+  }
+
+  return (
+    <Icon className="card-icon-svg">
+      <circle cx="17.5" cy="6.5" r="2.5" />
+      <path d="m3 20 6.5-8 4 4 3-3 4.5 7H3Z" />
+    </Icon>
+  )
+}
+
+function ExploreIcon({ name }) {
+  if (name === 'filter') {
+    return (
+      <Icon className="explore-icon-svg">
+        <path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z" />
+      </Icon>
+    )
+  }
+
+  if (name === 'flip') {
+    return (
+      <Icon className="explore-icon-svg">
+        <rect x="4" y="5" width="12" height="15" rx="1.5" />
+        <path d="M8 3h11a2 2 0 0 1 2 2v12m-9-8h1m-1 4h4m-4 4h4" />
+      </Icon>
+    )
+  }
+
+  return (
+    <Icon className="explore-icon-svg">
+      <path d="M15 4h5v5M4 20 20 4M20 15v5h-5M14 14l6 6M4 4l5 5" />
+    </Icon>
+  )
+}
+
+function CalendarIcon() {
+  return (
+    <Icon className="timeline-icon">
+      <rect x="4" y="5" width="16" height="16" rx="2" />
+      <path d="M8 3v4m8-4v4M4 10h16m-12 4h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" />
+    </Icon>
+  )
+}
+
+function ClockIcon() {
+  return (
+    <Icon className="timeline-icon">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </Icon>
+  )
+}
+
+function SectionHeading({ title, description, centered = false }) {
   return (
     <div className={`section-heading${centered ? ' section-heading-centered' : ''}`}>
-      <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {description && <p className="section-description">{description}</p>}
     </div>
@@ -29,7 +134,7 @@ function Header() {
       </nav>
       <a className="header-action" href="#curation">
         {content.navigation.action}
-        <span aria-hidden="true">↗</span>
+        <ArrowIcon />
       </a>
     </header>
   )
@@ -39,15 +144,11 @@ function Hero() {
   return (
     <section className="hero-section" id="top">
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {content.hero.eyebrow}
-        </p>
         <h1>{content.hero.title}</h1>
         <p className="hero-description">{content.hero.description}</p>
         <a className="button button-primary" href="#waitlist">
           {content.hero.action}
-          <span aria-hidden="true">↗</span>
+          <ArrowIcon />
         </a>
         <p className="hero-footnote">{content.hero.visualNote}</p>
       </div>
@@ -59,7 +160,7 @@ function Hero() {
         <div className="art-hill art-hill-front" />
         <div className="art-card">
           <span className="art-card-index">{content.hero.stamps[0]}</span>
-          <span className="art-card-symbol" aria-hidden="true">✳</span>
+          <span className="art-card-symbol"><FlowerIcon /></span>
           <span className="art-card-index">{content.hero.stamps[1]}</span>
         </div>
         <span className="art-caption">{content.hero.visualLabel}</span>
@@ -72,7 +173,6 @@ function Curation() {
   return (
     <section className="content-section curation-section" id="curation">
       <SectionHeading
-        eyebrow={content.curation.eyebrow}
         title={content.curation.title}
         description={content.curation.description}
         centered
@@ -82,13 +182,13 @@ function Curation() {
           <article className={`curation-card curation-card-${index + 1}`} key={item.category}>
             <div className="card-topline">
               <span className="card-index">0{index + 1}</span>
-              <span className="card-icon" aria-hidden="true">{item.icon}</span>
+              <span className="card-icon"><CurationIcon name={item.icon} /></span>
             </div>
             <div>
               <h3>{item.category}</h3>
               <p>{item.description}</p>
             </div>
-            <span className="card-arrow" aria-hidden="true">↗</span>
+            <span className="card-arrow"><ArrowIcon /></span>
           </article>
         ))}
       </div>
@@ -101,7 +201,6 @@ function Timing() {
     <section className="content-section timing-section" id="timing">
       <div className="timing-copy">
         <SectionHeading
-          eyebrow={content.timing.eyebrow}
           title={content.timing.title}
           description={content.timing.description}
         />
@@ -114,7 +213,7 @@ function Timing() {
         </div>
         <div className="season-window-content">
           <div className="timeline-row">
-            <span className="timeline-marker timeline-marker-start" aria-hidden="true">✳</span>
+            <span className="timeline-marker timeline-marker-start"><CalendarIcon /></span>
             <div className="timeline-copy">
               <span>{content.timing.labels[0]}</span>
               <strong>{content.timing.startLabel}</strong>
@@ -125,7 +224,7 @@ function Timing() {
             <span />
           </div>
           <div className="timeline-row">
-            <span className="timeline-marker timeline-marker-end" aria-hidden="true">✦</span>
+            <span className="timeline-marker timeline-marker-end"><ClockIcon /></span>
             <div className="timeline-copy">
               <span>{content.timing.labels[1]}</span>
               <strong>{content.timing.endLabel}</strong>
@@ -134,7 +233,7 @@ function Timing() {
           </div>
         </div>
         <div className="season-window-footer">
-          <span aria-hidden="true">↗</span>
+          <ArrowIcon />
           <span>{content.timing.footer}</span>
         </div>
       </div>
@@ -146,7 +245,6 @@ function HowToExplore() {
   return (
     <section className="content-section explore-section" id="how-to">
       <SectionHeading
-        eyebrow={content.howTo.eyebrow}
         title={content.howTo.title}
         description={content.howTo.description}
         centered
@@ -155,7 +253,7 @@ function HowToExplore() {
         {content.howTo.items.map((item) => (
           <article className="explore-card" key={item.number}>
             <div className="explore-card-top">
-              <span className="explore-icon" aria-hidden="true">{item.icon}</span>
+              <ExploreIcon name={item.icon} />
               <span className="card-index">{item.number}</span>
             </div>
             <h3>{item.title}</h3>
@@ -171,8 +269,8 @@ function FAQ() {
   return (
     <section className="content-section faq-section" id="faq">
       <div className="faq-intro">
-        <SectionHeading eyebrow={content.faq.eyebrow} title={content.faq.title} />
-        <span className="faq-sparkle" aria-hidden="true">✳</span>
+        <SectionHeading title={content.faq.title} />
+        <FlowerIcon className="faq-sparkle" />
       </div>
       <div className="faq-list">
         {content.faq.items.map((item, index) => (
@@ -192,14 +290,13 @@ function FAQ() {
 function Closing() {
   return (
     <section className="closing-section">
-      <div className="closing-decoration closing-decoration-one" aria-hidden="true">✳</div>
-      <div className="closing-decoration closing-decoration-two" aria-hidden="true">✦</div>
-      <p className="eyebrow">{content.closing.eyebrow}</p>
+      <div className="closing-decoration closing-decoration-one"><FlowerIcon /></div>
+      <div className="closing-decoration closing-decoration-two"><FlowerIcon /></div>
       <h2>{content.closing.title}</h2>
       <p className="closing-description">{content.closing.description}</p>
       <a className="button button-light" href="#curation">
         {content.closing.action}
-        <span aria-hidden="true">↗</span>
+        <ArrowIcon />
       </a>
     </section>
   )
@@ -210,7 +307,9 @@ function Footer() {
     <footer className="site-footer">
       <a className="footer-brand" href="#top">{content.brand.name}</a>
       <p>{content.footer}</p>
-      <a className="back-to-top" href="#top" aria-label={content.brand.name}>↑</a>
+      <a className="back-to-top" href="#top" aria-label={content.brand.name}>
+        <ArrowIcon direction="up" />
+      </a>
     </footer>
   )
 }
