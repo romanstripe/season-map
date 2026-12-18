@@ -1074,3 +1074,141 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+.waitlist-section {
+  padding-block: 0 58px;
+  scroll-margin-top: 100px;
+}
+
+.waitlist-panel {
+  display: grid;
+  width: min(100% - 10vw, 1180px);
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 90px);
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 62px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--primary-soft);
+}
+
+.waitlist-copy h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.16;
+}
+
+.waitlist-description {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.waitlist-form label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.waitlist-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.waitlist-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.waitlist-controls input::placeholder {
+  color: var(--muted);
+}
+
+.waitlist-controls input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.waitlist-controls input[aria-invalid='true'] {
+  border-color: var(--coral);
+}
+
+.waitlist-controls button {
+  min-width: 102px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--white);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 160ms ease;
+}
+
+.waitlist-controls button:hover {
+  background: var(--primary-deep);
+}
+
+.waitlist-controls button:focus-visible {
+  outline: 2px solid var(--primary-deep);
+  outline-offset: 3px;
+}
+
+.waitlist-feedback {
+  min-height: 1.5em;
+  margin: 9px 0 0;
+  color: var(--primary-deep);
+  font-size: 11px;
+}
+
+.waitlist-feedback-error {
+  color: var(--coral);
+}
+
+.waitlist-count {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 680px) {
+  .waitlist-section {
+    padding-bottom: 40px;
+  }
+
+  .waitlist-panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 27px 22px;
+  }
+
+  .waitlist-copy h2 {
+    font-size: clamp(33px, 9vw, 43px);
+  }
+
+  .waitlist-controls {
+    flex-direction: column;
+  }
+
+  .waitlist-controls button {
+    min-height: 46px;
+  }
+}

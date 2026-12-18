@@ -1,4 +1,5 @@
 import content from './content.js'
+import Waitlist from './components/Waitlist.jsx'
 import './App.css'
 
 function SectionHeading({ eyebrow, title, description, centered = false }) {
@@ -44,7 +45,7 @@ function Hero() {
         </p>
         <h1>{content.hero.title}</h1>
         <p className="hero-description">{content.hero.description}</p>
-        <a className="button button-primary" href="#curation">
+        <a className="button button-primary" href="#waitlist">
           {content.hero.action}
           <span aria-hidden="true">↗</span>
         </a>
@@ -225,6 +226,7 @@ function App() {
         <HowToExplore />
         <FAQ />
         <Closing />
+        <Waitlist />
       </main>
       <Footer />
     </>
